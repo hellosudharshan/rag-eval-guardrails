@@ -1,4 +1,4 @@
-"""One question's journey: guardrails -> retrieval -> LLM -> output checks."""
+"""One question's journey: guardrails -> retrieval -> LLM -> output checks -> trace."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from rag.answer import (
 )
 from rag.config import get_config
 from rag.llm import get_llm
+from rag.tracing import now_iso, write_trace
 
 INJECTION_REPLY = (
     "Sorry, I can't help with that. I only answer questions about the indexed RBI FAQs and "
@@ -60,6 +61,7 @@ class RAGPipeline:
 
         record = {
             "trace_id": trace_id,
+            "timestamp": now_iso(),
             "question": masked,
             "pii_masked": pii_types,
             "model": self.model_name,
@@ -175,4 +177,22 @@ class RAGPipeline:
             trace_id=record["trace_id"],
             structured=structured,
         )
+        if self.trace:
+            record.update(
+                {
+                    "status": status,
+                    "answer": answer,
+                    "citations": citations,
+                    "chunks": [
+                        {k: c[k] for k in ("chunk_id", "score", "vector_score", "bm25_score", "rerank_score")}
+                        for c in chunks
+                    ],
+                    "guardrails": result.guardrails,
+                    "prompt_tokens": prompt_tokens,
+                    "completion_tokens": completion_tokens,
+                    "retries": retries,
+                    "latency_ms": timings,
+                }
+            )
+            write_trace(record)
         return result
