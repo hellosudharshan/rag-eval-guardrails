@@ -48,9 +48,22 @@ def test_citations_ok():
     assert check_citations("NEFT runs 24x7 [1]. It is free for savings accounts [2].", 3).passed
 
 
-def test_citations_missing_sentence():
-    r = check_citations("NEFT runs 24x7 [1]. It is free for savings accounts.", 3)
+def test_citations_missing_sentence_strict_level():
+    r = check_citations("NEFT runs 24x7 [1]. It is free for savings accounts.", 3, level="sentence")
     assert not r.passed and "without a citation" in r.reason
+
+
+def test_paragraph_level_accepts_one_citation_per_paragraph():
+    assert check_citations("NEFT runs 24x7. It is free for savings accounts [1].", 3).passed
+
+
+def test_paragraph_level_rejects_uncited_paragraph():
+    r = check_citations("NEFT runs 24x7 [1].\nIt is free for savings accounts.", 3)
+    assert not r.passed and "paragraph" in r.reason
+
+
+def test_no_citation_at_all_fails():
+    assert check_citations("NEFT runs 24x7 on all days.", 3).reason == "no citations"
 
 
 def test_citations_out_of_range():
@@ -62,7 +75,7 @@ def test_citations_refusal_passes():
 
 
 def test_citation_after_period_counts():
-    assert check_citations("NEFT runs 24x7. [1]", 3).passed
+    assert check_citations("NEFT runs 24x7. [1]", 3, level="sentence").passed
 
 
 def test_list_header_needs_no_citation():
@@ -90,12 +103,12 @@ def test_json_invalid(raw):
 
 def test_abbreviations_do_not_split_sentences():
     answer = "Farmers get Rs. 6000 per year in three instalments of Rs. 2000 each [1]."
-    assert check_citations(answer, 1).passed
+    assert check_citations(answer, 1, level="sentence").passed
 
 
 def test_numbered_list_items_are_not_sentence_breaks():
     answer = "There are two options: 1. Short term deposits and 2. Long term deposits [1]."
-    assert check_citations(answer, 1).passed
+    assert check_citations(answer, 1, level="sentence").passed
 
 
 def test_uncited_poem_fails():

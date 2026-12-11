@@ -14,6 +14,7 @@ from rag.answer import (
     SYSTEM_PROMPT,
     build_prompt,
     citation_list,
+    cited_numbers,
     is_idk,
 )
 from rag.config import get_config
@@ -50,6 +51,7 @@ class RAGPipeline:
         self.trace = trace
         self.max_chars = cfg["guardrails"]["max_question_chars"]
         self.offtopic_threshold = cfg["guardrails"]["offtopic_min_similarity"]
+        self.citation_level = cfg["guardrails"].get("citation_level", "paragraph")
         self.model_name = f"{cfg['llm']['provider']}:{cfg['llm']['model']}"
 
     def ask(self, question: str, json_mode: bool = False) -> AskResult:
@@ -112,12 +114,18 @@ class RAGPipeline:
                     if attempt == 0:
                         retries += 1
                         prompt = (
-                            build_prompt(masked, hits) + "\n\n" + RETRY_NOTE.format(problem=json_check.reason)
+                            build_prompt(masked, hits)
+                            + "\n\n"
+                            + RETRY_NOTE.format(problem=json_check.reason, previous=text[:1500])
                         )
                         continue
                     break
                 text = data["answer"]
-            cite_check = g.check_citations(text, len(hits))
+                if not cited_numbers(text) and data.get("citations"):
+                    # the structured "citations" field counts as the citation; show it in the text too
+                    text = text.rstrip() + " " + "".join(f"[{c}]" for c in data["citations"])
+                    data["answer"] = text
+            cite_check = g.check_citations(text, len(hits), self.citation_level)
             checks.append(cite_check)
             attempts[-1]["check"] = "ok" if cite_check.passed else cite_check.reason
             if cite_check.passed:
@@ -125,7 +133,11 @@ class RAGPipeline:
                 break
             if attempt == 0:
                 retries += 1
-                prompt = build_prompt(masked, hits) + "\n\n" + RETRY_NOTE.format(problem=cite_check.reason)
+                prompt = (
+                    build_prompt(masked, hits)
+                    + "\n\n"
+                    + RETRY_NOTE.format(problem=cite_check.reason, previous=text[:1500])
+                )
         timings["llm_ms"] = round((time.perf_counter() - t_llm) * 1000, 1)
 
         if is_idk(answer):

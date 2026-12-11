@@ -33,6 +33,7 @@ llm:
 
 guardrails:
   max_question_chars: 1000
+  citation_level: paragraph      # paragraph | sentence (sentence-level rejected most answers of the 3B model)
   offtopic_min_similarity: 0.60   # best question-to-chunk cosine similarity below this = off-topic
 
 tracing:

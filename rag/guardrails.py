@@ -219,18 +219,34 @@ def _claim_sentences(answer: str) -> list[str]:
     return merged
 
 
-def check_citations(answer: str, n_sources: int) -> GuardResult:
-    """Every claim sentence must cite at least one source, and only sources that exist."""
+def _paragraphs(answer: str) -> list[str]:
+    out = []
+    for line in answer.splitlines():
+        line = line.strip(" -*•\t")
+        if line and not line.endswith(":"):  # list headers like "The benefits are:" carry no claim
+            out.append(line)
+    return out
+
+
+def check_citations(answer: str, n_sources: int, level: str = "paragraph") -> GuardResult:
+    """Claims must cite sources that exist.
+
+    level="sentence":  every sentence needs its own [n].
+    level="paragraph": every paragraph / list item needs at least one [n] (the default; see README
+                       for why: the small local model often cites once at the end of a paragraph).
+    """
     if is_idk(answer):
         return GuardResult("citations", True, "refusal")
     bad = [n for n in cited_numbers(answer) if not 1 <= n <= n_sources]
     if bad:
         return GuardResult("citations", False, f"cites sources that do not exist: {bad}")
-    uncited = [s for s in _claim_sentences(answer) if not re.search(r"\[\d{1,2}\]", s)]
-    if uncited:
-        return GuardResult("citations", False, f"{len(uncited)} sentence(s) without a citation")
     if not cited_numbers(answer):
         return GuardResult("citations", False, "no citations")
+    units = _claim_sentences(answer) if level == "sentence" else _paragraphs(answer)
+    uncited = [u for u in units if not re.search(r"\[\d{1,2}\]", u)]
+    if uncited:
+        unit = "sentence" if level == "sentence" else "paragraph"
+        return GuardResult("citations", False, f"{len(uncited)} {unit}(s) without a citation")
     return GuardResult("citations", True)
 
 

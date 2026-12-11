@@ -68,8 +68,22 @@ def test_uncited_answer_falls_back_to_idk_after_retry():
     body = TestClient(app).post("/ask", json={"question": "What is NEFT?"}).json()
     assert body["status"] == "idk"
     assert [g["name"] for g in body["guardrails"]].count("citations") == 2  # first try + one retry
+    assert len(read_traces()[0]["attempts"]) == 2
     assert read_traces()[0]["retries"] == 1
 
 
 def test_empty_question_rejected():
     assert client().post("/ask", json={"question": ""}).status_code == 422
+
+
+class JsonNoMarkersLLM(MockLLM):
+    def generate(self, system, prompt, json_mode=False):
+        r = super().generate(system, prompt, json_mode)
+        r.text = json.dumps({"answer": "NEFT is a payment system.", "citations": [1]})
+        return r
+
+
+def test_json_citations_field_counts_as_citation():
+    app = create_app(lambda: RAGPipeline(FakeRetriever(), llm=JsonNoMarkersLLM()))
+    body = TestClient(app).post("/ask", json={"question": "What is NEFT?", "format": "json"}).json()
+    assert body["status"] == "answered" and body["structured"]["answer"].endswith("[1]")
