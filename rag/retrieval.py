@@ -1,4 +1,4 @@
-"""Vector, BM25 and hybrid (reciprocal rank fusion) retrieval."""
+"""Vector, BM25 and hybrid (reciprocal rank fusion) retrieval with an optional re-ranker."""
 
 from __future__ import annotations
 
@@ -113,6 +113,17 @@ class Retriever:
                 for cid, s in list(fused.items())[:n]
             ]
         timings["retrieval_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+
+        if self.rerank and hits:
+            from rag.models import reranker
+
+            t1 = time.perf_counter()
+            scores = reranker().predict([(question, h.chunk.text) for h in hits], show_progress_bar=False)
+            for h, s in zip(hits, scores, strict=True):
+                h.rerank_score = float(s)
+                h.score = float(s)
+            hits.sort(key=lambda h: h.score, reverse=True)
+            timings["rerank_ms"] = round((time.perf_counter() - t1) * 1000, 1)
 
         max_sim = vec[0][1] if vec else 0.0
         return SearchResult(hits=hits[:top_k], max_similarity=max_sim, timings_ms=timings)
