@@ -96,12 +96,15 @@ class RAGPipeline:
         prompt = build_prompt(masked, hits)
         prompt_tokens = completion_tokens = retries = 0
         answer, structured = IDK, None
+        attempts: list[dict] = []  # raw model outputs, kept in the trace for debugging
+        record["attempts"] = attempts
         t_llm = time.perf_counter()
         for attempt in range(2):
             result = self.llm.generate(system, prompt, json_mode=json_mode)
             prompt_tokens += result.prompt_tokens
             completion_tokens += result.completion_tokens
             text = result.text
+            attempts.append({"raw": text[:2000]})
             if json_mode:
                 json_check, data = g.check_json_answer(text, len(hits))
                 checks.append(json_check)
@@ -116,6 +119,7 @@ class RAGPipeline:
                 text = data["answer"]
             cite_check = g.check_citations(text, len(hits))
             checks.append(cite_check)
+            attempts[-1]["check"] = "ok" if cite_check.passed else cite_check.reason
             if cite_check.passed:
                 answer, structured = text, (data if json_mode else None)
                 break
