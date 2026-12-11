@@ -25,14 +25,14 @@ def main(answerable: str, attack: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=2)
+        page = browser.new_page(viewport={"width": 1280, "height": 1000}, device_scale_factor=2)
         page.goto(UI)
         page.get_by_test_id("stChatInputTextArea").wait_for(timeout=120_000)
 
         ask(page, answerable, "Retrieved chunks")
-        page.get_by_text("Retrieved chunks").last.click()
+        page.get_by_text("Total").last.scroll_into_view_if_needed()
         page.wait_for_timeout(800)
-        page.screenshot(path=OUT / "ui_answer.png", full_page=True)
+        page.screenshot(path=OUT / "ui_answer.png")
 
         page.goto(UI)
         page.get_by_test_id("stChatInputTextArea").wait_for(timeout=120_000)
