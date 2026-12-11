@@ -13,6 +13,7 @@ OUT = Path(__file__).resolve().parent.parent / "docs" / "images"
 
 
 def ask(page, question: str, expect: str) -> None:
+    """Type a question and wait for text that only appears once the answer is rendered."""
     box = page.get_by_test_id("stChatInputTextArea")
     box.fill(question)
     box.press("Enter")
@@ -28,7 +29,7 @@ def main(answerable: str, attack: str) -> None:
         page.goto(UI)
         page.get_by_test_id("stChatInputTextArea").wait_for(timeout=120_000)
 
-        ask(page, answerable, "Sources")
+        ask(page, answerable, "Retrieved chunks")
         page.get_by_text("Retrieved chunks").last.click()
         page.wait_for_timeout(800)
         page.screenshot(path=OUT / "ui_answer.png", full_page=True)
