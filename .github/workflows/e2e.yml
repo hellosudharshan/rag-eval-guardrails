@@ -130,6 +130,8 @@ jobs:
       - name: Start API and UI
         env:
           LANGFUSE_ENABLED: "true"
+          LANGFUSE_PUBLIC_KEY: pk-lf-local
+          LANGFUSE_SECRET_KEY: sk-lf-local
         run: |
           nohup python -m uvicorn rag.api:app --port 8000 > api.log 2>&1 &
           nohup python -m streamlit run ui/app.py --server.headless true --server.port 8501 > ui.log 2>&1 &
