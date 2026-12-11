@@ -42,10 +42,24 @@ def parse_html(raw: bytes) -> tuple[str, str]:
         container = None
     container = container or soup.body or soup
 
-    title_el = container.select_one(".tableheader") or soup.find("h1") or soup.title
-    title = title_el.get_text(" ", strip=True) if title_el else ""
     text = container.get_text("\n", strip=True)
+    title = _html_title(container, soup, text)
     return clean_text(title), clean_text(text)
+
+
+_NOT_A_TITLE = re.compile(r"^(\d+\s*kb|date\s*:?|[A-Z][a-z]{2} \d{1,2}, \d{4})$", re.I)
+
+
+def _html_title(container, soup, text: str) -> str:
+    """First real heading. RBI pages put a file size ("136 kb") and a date before the title."""
+    for el in container.select(".tableheader, h1, h2"):
+        candidate = el.get_text(" ", strip=True)
+        if len(candidate) > 3 and not _NOT_A_TITLE.match(candidate):
+            return candidate
+    for line in text.splitlines()[:6]:
+        if len(line) > 3 and not _NOT_A_TITLE.match(line.strip()):
+            return line.strip()
+    return soup.title.get_text(strip=True) if soup.title else ""
 
 
 def parse_pdf(file: Path) -> tuple[str, list[str]]:
