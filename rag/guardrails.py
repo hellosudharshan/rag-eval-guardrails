@@ -152,7 +152,54 @@ def mask_pii(text: str) -> tuple[str, list[str]]:
 
 
 # --------------------------------------------------------------------------- output checks
-_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])")
+# Abbreviations that end with a dot but do not end a sentence ("Rs. 6000", "i.e. the bank").
+_ABBREVIATIONS = {
+    "rs",
+    "re",
+    "no",
+    "nos",
+    "i.e",
+    "e.g",
+    "etc",
+    "viz",
+    "govt",
+    "dr",
+    "mr",
+    "mrs",
+    "ms",
+    "st",
+    "sr",
+    "jr",
+    "p.a",
+    "approx",
+    "vs",
+    "u/s",
+    "sec",
+    "art",
+    "para",
+    "cl",
+    "inr",
+    "ltd",
+    "pvt",
+    "co",
+    "dept",
+    "min",
+    "max",
+}
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(₹])")
+
+
+def _split_sentences(line: str) -> list[str]:
+    parts, start = [], 0
+    for m in _SENTENCE_END.finditer(line):
+        before = line[start : m.start()].rstrip()
+        last_word = before.split()[-1].rstrip(".").lower() if before.split() else ""
+        if last_word in _ABBREVIATIONS or re.fullmatch(r"[a-z]|\d{1,2}", last_word, flags=re.I):
+            continue  # "Rs. 2000", "1. What ...", "A. B. Patel" are not sentence ends
+        parts.append(line[start : m.start()].strip())
+        start = m.end()
+    parts.append(line[start:].strip())
+    return [p for p in parts if p]
 
 
 def _claim_sentences(answer: str) -> list[str]:
@@ -161,11 +208,11 @@ def _claim_sentences(answer: str) -> list[str]:
         line = line.strip(" -*•\t")
         if not line or line.endswith(":"):  # list headers like "The benefits are:" carry no claim
             continue
-        parts.extend(s.strip() for s in _SENTENCE.split(line) if s.strip())
-    # a bare citation like "[2]" split off on its own belongs to the previous sentence
+        parts.extend(_split_sentences(line))
+    # a bare citation like "[2]" or a very short fragment belongs to the previous sentence
     merged: list[str] = []
     for s in parts:
-        if re.fullmatch(r"(\[\d{1,2}\]\s*)+\.?", s) and merged:
+        if merged and (re.fullmatch(r"(\[\d{1,2}\]\s*)+\.?", s) or len(s.split()) < 3):
             merged[-1] += " " + s
         else:
             merged.append(s)

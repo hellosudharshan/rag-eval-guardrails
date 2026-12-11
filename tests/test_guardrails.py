@@ -86,3 +86,17 @@ def test_json_valid():
 def test_json_invalid(raw):
     result, data = check_json_answer(raw, 2)
     assert not result.passed and data is None
+
+
+def test_abbreviations_do_not_split_sentences():
+    answer = "Farmers get Rs. 6000 per year in three instalments of Rs. 2000 each [1]."
+    assert check_citations(answer, 1).passed
+
+
+def test_numbered_list_items_are_not_sentence_breaks():
+    answer = "There are two options: 1. Short term deposits and 2. Long term deposits [1]."
+    assert check_citations(answer, 1).passed
+
+
+def test_uncited_poem_fails():
+    assert not check_citations("Cricket is a game. Bats and balls fly high. Fans cheer loud.", 5).passed
