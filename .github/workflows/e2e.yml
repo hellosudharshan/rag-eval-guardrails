@@ -93,6 +93,7 @@ jobs:
       - name: Install Ollama and pull the model
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
+          for i in $(seq 1 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
           ollama pull qwen2.5:3b
           ollama list
       - name: Generate + judge (${{ matrix.size }} / ${{ matrix.mode }} / rerank ${{ matrix.rerank }})
@@ -122,6 +123,7 @@ jobs:
       - name: Install Ollama and pull the model
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
+          for i in $(seq 1 30); do curl -sf localhost:11434/api/version && break; sleep 2; done
           ollama pull qwen2.5:3b
       - name: Start self-hosted Langfuse
         run: docker compose --profile langfuse up -d langfuse-db langfuse
