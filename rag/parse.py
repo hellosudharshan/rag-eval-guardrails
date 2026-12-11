@@ -47,7 +47,7 @@ def parse_html(raw: bytes) -> tuple[str, str]:
     return clean_text(title), clean_text(text)
 
 
-_NOT_A_TITLE = re.compile(r"^(\d+\s*kb|date\s*:?|[A-Z][a-z]{2} \d{1,2}, \d{4})$", re.I)
+_NOT_A_TITLE = re.compile(r"^(\d+\s*kb|date\s*:.*|date|[A-Z][a-z]{2} \d{1,2}, \d{4})$", re.I)
 
 
 def _html_title(container, soup, text: str) -> str:

@@ -117,4 +117,7 @@ def traces_page() -> None:
 
 page = st.sidebar.radio("Page", ["Chat", "Traces"])
 st.sidebar.caption(f"API: {API_URL}")
-chat_page() if page == "Chat" else traces_page()
+if page == "Chat":
+    chat_page()
+else:
+    traces_page()
