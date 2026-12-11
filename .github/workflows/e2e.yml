@@ -38,7 +38,7 @@ jobs:
         run: python -m rag.parse
       - name: Dump parsed text
         if: inputs.stage == 'data'
-        run: python scripts/dump_text.py 6000
+        run: PYTHONPATH=. python scripts/dump_text.py 6000
       - name: Build indexes for every chunk size
         if: inputs.stage == 'full'
         run: python -m rag.index --all-sizes

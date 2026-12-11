@@ -16,6 +16,7 @@ from pypdf import PdfReader
 
 from rag.config import get_config, path
 
+# Note: ASP.NET pages (like rbi.org.in) wrap the whole page in a <form>, so we never drop <form>.
 # Content containers we know about, tried in order (RBI FAQ pages use #example-min).
 HTML_CONTENT_SELECTORS = ["#example-min", "main", "article", "#content", ".content_area"]
 
@@ -31,7 +32,7 @@ def clean_text(text: str) -> str:
 
 def parse_html(raw: bytes) -> tuple[str, str]:
     soup = BeautifulSoup(raw, "lxml")
-    for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "form", "iframe"]):
+    for tag in soup(["script", "style", "noscript", "nav", "header", "footer", "iframe"]):
         tag.decompose()
     container = None
     for selector in HTML_CONTENT_SELECTORS:

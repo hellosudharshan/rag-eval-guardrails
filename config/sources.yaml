@@ -239,14 +239,6 @@ documents:
   - id: rbi-faq-181
     url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=181
     publisher: Reserve Bank of India
-  - id: pmkisan-guidelines
-    url: "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
-    title: "PM-KISAN Operational Guidelines (revised)"
-    publisher: Government of India
-  - id: pmkisan-faq
-    url: "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf"
-    title: "PM-KISAN FAQs (revised)"
-    publisher: Government of India
   - id: pmkisan-faq-pib-2021
     url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/nov/doc2021112361.pdf"
     title: "PM-KISAN FAQs (PIB, Nov 2021)"
@@ -254,10 +246,6 @@ documents:
   - id: pmkisan-pib-2025
     url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251120700401.pdf"
     title: "PM-KISAN 21st instalment backgrounder (PIB, Nov 2025)"
-    publisher: Government of India
-  - id: pmkmy-guidelines
-    url: "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Operational%20Guidelines.pdf"
-    title: "PM Kisan Maan Dhan Yojana Operational Guidelines"
     publisher: Government of India
   - id: pmayu2-guidelines
     url: "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf"
@@ -283,14 +271,6 @@ documents:
     url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551701.pdf"
     title: "Atal Pension Yojana 10 years (PIB, May 2025)"
     publisher: Government of India
-  - id: apy-faq
-    url: "https://www.indiapost.gov.in/Financial/DOP_PDFFiles/APY%20FAQ.pdf"
-    title: "Atal Pension Yojana FAQs (India Post)"
-    publisher: Government of India
-  - id: apy-rules
-    url: "https://www.indiapost.gov.in/Financial/DOP_PDFFiles/APY%20Rules%20new%20061017.pdf"
-    title: "Atal Pension Yojana scheme details (India Post)"
-    publisher: Government of India
   - id: standup-faq-pib-2022
     url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/apr/doc20224535701.pdf"
     title: "Stand-Up India FAQs (PIB, Apr 2022)"
@@ -303,19 +283,67 @@ documents:
     url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc202345178201.pdf"
     title: "Stand-Up India explainer (PIB, Apr 2023)"
     publisher: Government of India
-  - id: pmjay-operation-manual
-    url: "https://nha.gov.in/img/resources/Operation%20Manual%20for%20AB%20PM-JAY.pdf"
-    title: "AB PM-JAY Operation Manual (NHA)"
+  - id: pmjay-pib-2024
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024923400001.pdf"
+    title: "Six years of Ayushman Bharat PM-JAY (PIB, Sep 2024)"
     publisher: Government of India
-  - id: pmjay-empanelment
-    url: "https://nha.gov.in/img/resources/Hospital-Empanelment-Guidelines-21-12-22.pdf"
-    title: "AB PM-JAY Hospital Empanelment Guidelines (NHA)"
+  - id: mudra-faq-pib-2021
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/dec/doc2021122931.pdf"
+    title: "PM MUDRA Yojana FAQs (PIB, Dec 2021)"
     publisher: Government of India
-  - id: pmjay-grievance
-    url: "https://nha.gov.in/img/resources/OM-Grievance-Redressal-Guideline-Dec-2021.pdf"
-    title: "AB PM-JAY Grievance Redressal Guidelines (NHA)"
+  - id: mudra-pib-2023
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023410179101.pdf"
+    title: "PM MUDRA Yojana explainer (PIB, Apr 2023)"
     publisher: Government of India
-  - id: pmjay-ready-reckoner
-    url: "https://nha.gov.in/img/resources/Ready-Reckoner.pdf"
-    title: "AB PM-JAY Ready Reckoner (NHA)"
+  - id: mudra-pib-2024
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241029426401.pdf"
+    title: "PM MUDRA Yojana loan limit raised to Rs 20 lakh (PIB, Oct 2024)"
+    publisher: Government of India
+  - id: mudra-pib-2025
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/apr/doc202547535501.pdf"
+    title: "10 years of PM MUDRA Yojana (PIB, Apr 2025)"
+    publisher: Government of India
+  - id: mudra-pib-2026
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc202648842601.pdf"
+    title: "11 years of PM MUDRA Yojana (PIB, Apr 2026)"
+    publisher: Government of India
+  - id: svanidhi-faq-pib-2026
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026530879701.pdf"
+    title: "PM SVANidhi FAQs (PIB, May 2026)"
+    publisher: Government of India
+  - id: svanidhi-pib-2024
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/mar/doc2024315325201.pdf"
+    title: "PM SVANidhi backgrounder (PIB, Mar 2024)"
+    publisher: Government of India
+  - id: svanidhi-pib-2021
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/dec/doc2021122431.pdf"
+    title: "PM SVANidhi backgrounder (PIB, Dec 2021)"
+    publisher: Government of India
+  - id: pmjjby-pib-2025
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551501.pdf"
+    title: "10 years of PM Jeevan Jyoti Bima Yojana (PIB, May 2025)"
+    publisher: Government of India
+  - id: pmjjby-factsheet-pib-2022
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/may/doc202251154901.pdf"
+    title: "PM Jeevan Jyoti Bima Yojana factsheet (PIB, May 2022)"
+    publisher: Government of India
+  - id: pmsby-pib-2023
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/may/doc202359196601.pdf"
+    title: "Eight years of PM Suraksha Bima Yojana (PIB, May 2023)"
+    publisher: Government of India
+  - id: pmsby-factsheet-pib-2022
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/may/doc202251154801.pdf"
+    title: "PM Suraksha Bima Yojana factsheet (PIB, May 2022)"
+    publisher: Government of India
+  - id: pmsby-pib-2025
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551401.pdf"
+    title: "10 years of PM Suraksha Bima Yojana (PIB, May 2025)"
+    publisher: Government of India
+  - id: jansuraksha-pib-2025
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/feb/doc202521493501.pdf"
+    title: "Jan Suraksha schemes progress (PIB, Feb 2025)"
+    publisher: Government of India
+  - id: pmjay-chhattisgarh-pib-2023
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/aug/doc202382232101.pdf"
+    title: "AB PM-JAY in Chhattisgarh factsheet (PIB, Aug 2023)"
     publisher: Government of India
