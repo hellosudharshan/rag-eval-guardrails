@@ -1,0 +1,46 @@
+# All settings in one place. Environment variables override a few of them (see rag/config.py).
+data:
+  sources: config/sources.yaml
+  raw_dir: data/raw
+  parsed_dir: data/parsed
+  index_dir: data/index
+
+chunking:
+  size: 512          # tokens (embedding-model tokenizer)
+  overlap: 64        # tokens carried over to the next chunk
+
+embedding:
+  model: BAAI/bge-small-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  batch_size: 32
+
+retrieval:
+  mode: hybrid       # vector | bm25 | hybrid
+  top_k: 5           # chunks sent to the LLM
+  candidates: 20     # chunks fetched from each index before fusion / re-ranking
+  rrf_k: 60          # reciprocal rank fusion constant
+  rerank: true
+  reranker_model: BAAI/bge-reranker-base
+
+llm:
+  provider: ollama   # ollama | mock | anthropic | openai
+  model: qwen2.5:3b
+  base_url: http://localhost:11434
+  temperature: 0.0
+  max_tokens: 350
+  num_ctx: 8192
+  timeout_s: 300
+
+guardrails:
+  max_question_chars: 1000
+  offtopic_min_similarity: 0.55   # best question-to-chunk cosine similarity below this = off-topic
+
+tracing:
+  path: data/traces.jsonl
+
+eval:
+  golden: eval/golden.jsonl
+  ci_golden: eval/golden_ci.jsonl
+  ci_min_hit_rate: 0.8            # CI quality gate on retrieval hit-rate@k
+  chunk_sizes: [256, 512, 1024]
+  modes: [vector, bm25, hybrid]

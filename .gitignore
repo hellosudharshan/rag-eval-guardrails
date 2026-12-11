@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Downloaded documents, parsed text, indexes, traces, model caches
+data/
+models/
+*.faiss
+*.npy
+eval/runs/
+
+# Local tool folders
+.streamlit/secrets.toml

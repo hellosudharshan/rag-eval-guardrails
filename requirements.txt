@@ -1,0 +1,19 @@
+# CPU-only PyTorch wheels (much smaller download than the default CUDA build)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+sentence-transformers==6.3.0
+transformers==5.27.0
+faiss-cpu==1.16.1
+rank-bm25==0.2.2
+numpy==2.5.5
+pypdf==7.3.1
+beautifulsoup4==4.15.0
+lxml==6.2.1
+requests==2.34.2
+pyyaml==6.0.4
+pydantic==2.14.4
+fastapi==0.167.0
+uvicorn==0.56.0
+streamlit==1.68.0
+pandas==3.1.2
+matplotlib==3.11.2
