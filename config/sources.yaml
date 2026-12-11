@@ -1,0 +1,321 @@
+# Public documents the assistant answers from.
+# Only freely published Government of India / RBI documents. They are downloaded by
+# `make data` and never committed. Each answer cites the url below.
+documents:
+  - id: rbi-faq-21
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=21
+    publisher: Reserve Bank of India
+  - id: rbi-faq-33
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=33
+    publisher: Reserve Bank of India
+  - id: rbi-faq-49
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=49
+    publisher: Reserve Bank of India
+  - id: rbi-faq-52
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=52
+    publisher: Reserve Bank of India
+  - id: rbi-faq-54
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=54
+    publisher: Reserve Bank of India
+  - id: rbi-faq-60
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=60
+    publisher: Reserve Bank of India
+  - id: rbi-faq-61
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=61
+    publisher: Reserve Bank of India
+  - id: rbi-faq-64
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=64
+    publisher: Reserve Bank of India
+  - id: rbi-faq-65
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=65
+    publisher: Reserve Bank of India
+  - id: rbi-faq-66
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=66
+    publisher: Reserve Bank of India
+  - id: rbi-faq-67
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=67
+    publisher: Reserve Bank of India
+  - id: rbi-faq-68
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=68
+    publisher: Reserve Bank of India
+  - id: rbi-faq-69
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=69
+    publisher: Reserve Bank of India
+  - id: rbi-faq-70
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=70
+    publisher: Reserve Bank of India
+  - id: rbi-faq-73
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=73
+    publisher: Reserve Bank of India
+  - id: rbi-faq-75
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=75
+    publisher: Reserve Bank of India
+  - id: rbi-faq-76
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=76
+    publisher: Reserve Bank of India
+  - id: rbi-faq-77
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=77
+    publisher: Reserve Bank of India
+  - id: rbi-faq-79
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=79
+    publisher: Reserve Bank of India
+  - id: rbi-faq-80
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=80
+    publisher: Reserve Bank of India
+  - id: rbi-faq-83
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=83
+    publisher: Reserve Bank of India
+  - id: rbi-faq-84
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=84
+    publisher: Reserve Bank of India
+  - id: rbi-faq-85
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=85
+    publisher: Reserve Bank of India
+  - id: rbi-faq-86
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=86
+    publisher: Reserve Bank of India
+  - id: rbi-faq-87
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=87
+    publisher: Reserve Bank of India
+  - id: rbi-faq-91
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=91
+    publisher: Reserve Bank of India
+  - id: rbi-faq-92
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=92
+    publisher: Reserve Bank of India
+  - id: rbi-faq-93
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=93
+    publisher: Reserve Bank of India
+  - id: rbi-faq-94
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=94
+    publisher: Reserve Bank of India
+  - id: rbi-faq-95
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=95
+    publisher: Reserve Bank of India
+  - id: rbi-faq-98
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=98
+    publisher: Reserve Bank of India
+  - id: rbi-faq-99
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=99
+    publisher: Reserve Bank of India
+  - id: rbi-faq-100
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=100
+    publisher: Reserve Bank of India
+  - id: rbi-faq-103
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=103
+    publisher: Reserve Bank of India
+  - id: rbi-faq-109
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=109
+    publisher: Reserve Bank of India
+  - id: rbi-faq-110
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=110
+    publisher: Reserve Bank of India
+  - id: rbi-faq-112
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=112
+    publisher: Reserve Bank of India
+  - id: rbi-faq-115
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115
+    publisher: Reserve Bank of India
+  - id: rbi-faq-117
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=117
+    publisher: Reserve Bank of India
+  - id: rbi-faq-118
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=118
+    publisher: Reserve Bank of India
+  - id: rbi-faq-120
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=120
+    publisher: Reserve Bank of India
+  - id: rbi-faq-121
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=121
+    publisher: Reserve Bank of India
+  - id: rbi-faq-122
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=122
+    publisher: Reserve Bank of India
+  - id: rbi-faq-126
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=126
+    publisher: Reserve Bank of India
+  - id: rbi-faq-129
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=129
+    publisher: Reserve Bank of India
+  - id: rbi-faq-130
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=130
+    publisher: Reserve Bank of India
+  - id: rbi-faq-132
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=132
+    publisher: Reserve Bank of India
+  - id: rbi-faq-134
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=134
+    publisher: Reserve Bank of India
+  - id: rbi-faq-135
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=135
+    publisher: Reserve Bank of India
+  - id: rbi-faq-136
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=136
+    publisher: Reserve Bank of India
+  - id: rbi-faq-137
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=137
+    publisher: Reserve Bank of India
+  - id: rbi-faq-138
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=138
+    publisher: Reserve Bank of India
+  - id: rbi-faq-140
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=140
+    publisher: Reserve Bank of India
+  - id: rbi-faq-142
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=142
+    publisher: Reserve Bank of India
+  - id: rbi-faq-143
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=143
+    publisher: Reserve Bank of India
+  - id: rbi-faq-144
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=144
+    publisher: Reserve Bank of India
+  - id: rbi-faq-145
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=145
+    publisher: Reserve Bank of India
+  - id: rbi-faq-146
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=146
+    publisher: Reserve Bank of India
+  - id: rbi-faq-148
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=148
+    publisher: Reserve Bank of India
+  - id: rbi-faq-150
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=150
+    publisher: Reserve Bank of India
+  - id: rbi-faq-151
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=151
+    publisher: Reserve Bank of India
+  - id: rbi-faq-153
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153
+    publisher: Reserve Bank of India
+  - id: rbi-faq-154
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=154
+    publisher: Reserve Bank of India
+  - id: rbi-faq-156
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=156
+    publisher: Reserve Bank of India
+  - id: rbi-faq-157
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=157
+    publisher: Reserve Bank of India
+  - id: rbi-faq-158
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=158
+    publisher: Reserve Bank of India
+  - id: rbi-faq-159
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=159
+    publisher: Reserve Bank of India
+  - id: rbi-faq-164
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=164
+    publisher: Reserve Bank of India
+  - id: rbi-faq-165
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=165
+    publisher: Reserve Bank of India
+  - id: rbi-faq-166
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=166
+    publisher: Reserve Bank of India
+  - id: rbi-faq-169
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=169
+    publisher: Reserve Bank of India
+  - id: rbi-faq-174
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=174
+    publisher: Reserve Bank of India
+  - id: rbi-faq-175
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=175
+    publisher: Reserve Bank of India
+  - id: rbi-faq-176
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=176
+    publisher: Reserve Bank of India
+  - id: rbi-faq-177
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=177
+    publisher: Reserve Bank of India
+  - id: rbi-faq-178
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=178
+    publisher: Reserve Bank of India
+  - id: rbi-faq-179
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=179
+    publisher: Reserve Bank of India
+  - id: rbi-faq-180
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=180
+    publisher: Reserve Bank of India
+  - id: rbi-faq-181
+    url: https://www.rbi.org.in/Scripts/FAQView.aspx?Id=181
+    publisher: Reserve Bank of India
+  - id: pmkisan-guidelines
+    url: "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
+    title: "PM-KISAN Operational Guidelines (revised)"
+    publisher: Government of India
+  - id: pmkisan-faq
+    url: "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf"
+    title: "PM-KISAN FAQs (revised)"
+    publisher: Government of India
+  - id: pmkisan-faq-pib-2021
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/nov/doc2021112361.pdf"
+    title: "PM-KISAN FAQs (PIB, Nov 2021)"
+    publisher: Government of India
+  - id: pmkisan-pib-2025
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251120700401.pdf"
+    title: "PM-KISAN 21st instalment backgrounder (PIB, Nov 2025)"
+    publisher: Government of India
+  - id: pmkmy-guidelines
+    url: "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Operational%20Guidelines.pdf"
+    title: "PM Kisan Maan Dhan Yojana Operational Guidelines"
+    publisher: Government of India
+  - id: pmayu2-guidelines
+    url: "https://pmaymis.gov.in/PMAYMIS2_2024/Operational-Guidelines-of-PMAY-U-2.pdf"
+    title: "PMAY-Urban 2.0 Scheme Guidelines"
+    publisher: Government of India
+  - id: pmayu-guidelines
+    url: "https://pmaymis.gov.in/PMAYMIS2_2024/PDF/Operational_Guidelines_of_PMAY-U.pdf"
+    title: "PMAY-Urban Operational Guidelines"
+    publisher: Government of India
+  - id: pmayu2-faq
+    url: "https://pmaymis.gov.in/PMAYMIS2_2024/faq.html"
+    title: "PMAY-Urban 2.0 FAQs"
+    publisher: Government of India
+  - id: pmayu2-pib-2024
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024930405701.pdf"
+    title: "PMAY-Urban 2.0 100-day note (PIB, Sep 2024)"
+    publisher: Government of India
+  - id: pmjdy-pib-2025
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025827621301.pdf"
+    title: "PM Jan Dhan Yojana 11 years (PIB, Aug 2025)"
+    publisher: Government of India
+  - id: apy-pib-2025
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551701.pdf"
+    title: "Atal Pension Yojana 10 years (PIB, May 2025)"
+    publisher: Government of India
+  - id: apy-faq
+    url: "https://www.indiapost.gov.in/Financial/DOP_PDFFiles/APY%20FAQ.pdf"
+    title: "Atal Pension Yojana FAQs (India Post)"
+    publisher: Government of India
+  - id: apy-rules
+    url: "https://www.indiapost.gov.in/Financial/DOP_PDFFiles/APY%20Rules%20new%20061017.pdf"
+    title: "Atal Pension Yojana scheme details (India Post)"
+    publisher: Government of India
+  - id: standup-faq-pib-2022
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/apr/doc20224535701.pdf"
+    title: "Stand-Up India FAQs (PIB, Apr 2022)"
+    publisher: Government of India
+  - id: standup-factsheet-pib-2022
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/apr/doc20224535601.pdf"
+    title: "Stand-Up India factsheet (PIB, Apr 2022)"
+    publisher: Government of India
+  - id: standup-pib-2023
+    url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc202345178201.pdf"
+    title: "Stand-Up India explainer (PIB, Apr 2023)"
+    publisher: Government of India
+  - id: pmjay-operation-manual
+    url: "https://nha.gov.in/img/resources/Operation%20Manual%20for%20AB%20PM-JAY.pdf"
+    title: "AB PM-JAY Operation Manual (NHA)"
+    publisher: Government of India
+  - id: pmjay-empanelment
+    url: "https://nha.gov.in/img/resources/Hospital-Empanelment-Guidelines-21-12-22.pdf"
+    title: "AB PM-JAY Hospital Empanelment Guidelines (NHA)"
+    publisher: Government of India
+  - id: pmjay-grievance
+    url: "https://nha.gov.in/img/resources/OM-Grievance-Redressal-Guideline-Dec-2021.pdf"
+    title: "AB PM-JAY Grievance Redressal Guidelines (NHA)"
+    publisher: Government of India
+  - id: pmjay-ready-reckoner
+    url: "https://nha.gov.in/img/resources/Ready-Reckoner.pdf"
+    title: "AB PM-JAY Ready Reckoner (NHA)"
+    publisher: Government of India
