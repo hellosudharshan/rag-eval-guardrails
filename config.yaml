@@ -33,7 +33,7 @@ llm:
 
 guardrails:
   max_question_chars: 1000
-  offtopic_min_similarity: 0.55   # best question-to-chunk cosine similarity below this = off-topic
+  offtopic_min_similarity: 0.60   # best question-to-chunk cosine similarity below this = off-topic
 
 tracing:
   path: data/traces.jsonl
